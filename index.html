@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلش‌کارت علوم پایه هشتم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #4361ee;
+            --blue-light: #4cc9f0;
+            --primary-green: #2ec4b6;
+            --green-light: #80ffdb;
+            --primary-brown: #9d6b53;
+            --brown-light: #d4a574;
+            --warm-yellow: #ff9e00;
+            --warm-orange: #ff5400;
+            --dark-text: #2b2d42;
+            --light-text: #f8f9fa;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fdfcfb 0%, #f5f7fa 100%);
+            color: var(--dark-text);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 16px;
+            background: linear-gradient(to right, var(--warm-orange), var(--warm-yellow));
+            color: white;
+            box-shadow: var(--card-shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        h1 i {
+            font-size: 2.8rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .category-btn.active {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .blue-category {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .green-category {
+            background-color: var(--primary-green);
+            color: white;
+        }
+        
+        .brown-category {
+            background-color: var(--primary-brown);
+            color: white;
+        }
+        
+        .all-cards {
+            background: linear-gradient(to right, var(--warm-yellow), var(--warm-orange));
+            color: white;
+        }
+        
+        .card-counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            gap: 10px;
+        }
+        
+        .counter-box {
+            background-color: white;
+            color: var(--dark-text);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .flashcards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .flashcard {
+            height: 300px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .flashcard.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card-front {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            color: var(--dark-text);
+            border: 2px solid rgba(255, 158, 0, 0.2);
+        }
+        
+        .card-back {
+            background: linear-gradient(145deg, var(--primary-blue), var(--blue-light));
+            color: white;
+            transform: rotateY(180deg);
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .blue-card .card-back {
+            background: linear-gradient(145deg, var(--primary-blue), var(--blue-light));
+        }
+        
+        .green-card .card-back {
+            background: linear-gradient(145deg, var(--primary-green), var(--green-light));
+        }
+        
+        .brown-card .card-back {
+            background: linear-gradient(145deg, var(--primary-brown), var(--brown-light));
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-category {
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .blue-category-badge {
+            background-color: var(--primary-blue);
+        }
+        
+        .green-category-badge {
+            background-color: var(--primary-green);
+        }
+        
+        .brown-category-badge {
+            background-color: var(--primary-brown);
+        }
+        
+        .card-content {
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .card-back .card-content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .instructions {
+            background-color: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            margin-top: 30px;
+            border-right: 6px solid var(--warm-yellow);
+        }
+        
+        .instructions h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+        }
+        
+        .instructions ul {
+            padding-right: 20px;
+            color: #555;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .instructions i {
+            color: var(--warm-orange);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            .flashcards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .card-content {
+                font-size: 1.2rem;
+            }
+            
+            .card-back .card-content {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-front, .card-back {
+                padding: 20px;
+            }
+            
+            .flashcard {
+                height: 280px;
+            }
+            
+            .categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> فلش‌کارت‌های علوم پایه هشتم</h1>
+            <p class="subtitle">۲۰ کارت آموزشی برای یادگیری مؤثر مفاهیم علوم هشتم</p>
+        </header>
+        
+        <div class="categories">
+            <button class="category-btn all-cards active" data-category="all">
+                <i class="fas fa-layer-group"></i> همه کارت‌ها
+            </button>
+            <button class="category-btn blue-category" data-category="blue">
+                <i class="fas fa-atom"></i> انرژی و ماده
+            </button>
+            <button class="category-btn green-category" data-category="green">
+                <i class="fas fa-leaf"></i> زیست‌شناسی
+            </button>
+            <button class="category-btn brown-category" data-category="brown">
+                <i class="fas fa-mountain"></i> زمین‌شناسی
+            </button>
+        </div>
+        
+        <div class="card-counter">
+            <span>کارت‌های نمایش داده شده:</span>
+            <div class="counter-box">
+                <span id="visible-cards">۲۰</span> / ۲۰
+            </div>
+        </div>
+        
+        <div class="flashcards-container" id="flashcards-container">
+            <!-- Flashcard 1 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">انرژی چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="card-content">توانایی انجام کار یا ایجاد تغییر در یک جسم</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 2 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۲</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">چند نوع انرژی داریم؟ نام ببرید.</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-list-ol"></i></div>
+                        <div class="card-content">حرکتی، پتانسیل، گرمایی، الکتریکی، نوری، شیمیایی، صوتی</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 3 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۳</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">انرژی پتانسیل به چه چیزی بستگی دارد؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-weight-hanging"></i></div>
+                        <div class="card-content">جرم جسم، ارتفاع و نیروی گرانش</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 4 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۴</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">انرژی جنبشی چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-running"></i></div>
+                        <div class="card-content">انرژی ناشی از حرکت جسم</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 5 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۵</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">تبدیل انرژی یعنی چه؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="card-content">تغییر یک نوع انرژی به نوع دیگر (مثلاً الکتریکی به نوری)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 6 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۶</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">ماده چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-cube"></i></div>
+                        <div class="card-content">هر چیزی که جرم دارد و فضا اشغال می‌کند</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 7 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۷</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">عنصر چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-atom"></i></div>
+                        <div class="card-content">ماده‌ای خالص که از یک نوع اتم ساخته شده است</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 8 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۸</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">تفاوت عنصر و ترکیب چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-not-equal"></i></div>
+                        <div class="card-content">عنصر یک نوع اتم دارد، ترکیب از چند نوع اتم تشکیل شده است</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 9 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۹</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">تغییر فیزیکی چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-temperature-high"></i></div>
+                        <div class="card-content">تغییری که ماده جدیدی تولید نمی‌کند (مثل ذوب شدن)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 10 -->
+            <div class="flashcard blue-card" data-category="blue">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۰</div>
+                            <div class="card-category blue-category-badge">انرژی و ماده</div>
+                        </div>
+                        <div class="card-content">تغییر شیمیایی چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-fire"></i></div>
+                        <div class="card-content">تغییری که ماده جدید تولید می‌کند (مثل سوختن)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 11 -->
+            <div class="flashcard green-card" data-category="green">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۱</div>
+                            <div class="card-category green-category-badge">زیست‌شناسی</div>
+                        </div>
+                        <div class="card-content">سلول چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-microscope"></i></div>
+                        <div class="card-content">کوچک‌ترین واحد زنده بدن جانداران</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 12 -->
+            <div class="flashcard green-card" data-category="green">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۲</div>
+                            <div class="card-category green-category-badge">زیست‌شناسی</div>
+                        </div>
+                        <div class="card-content">تفاوت سلول گیاهی و جانوری چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                        <div class="card-content">سلول گیاهی دیواره سلولی و کلروپلاست دارد</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 13 -->
+            <div class="flashcard green-card" data-category="green">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۳</div>
+                            <div class="card-category green-category-badge">زیست‌شناسی</div>
+                        </div>
+                        <div class="card-content">بافت چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-th-large"></i></div>
+                        <div class="card-content">مجموعه‌ای از سلول‌های مشابه با کار مشترک</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 14 -->
+            <div class="flashcard green-card" data-category="green">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۴</div>
+                            <div class="card-category green-category-badge">زیست‌شناسی</div>
+                        </div>
+                        <div class="card-content">دستگاه در بدن انسان چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-heartbeat"></i></div>
+                        <div class="card-content">مجموعه‌ای از اندام‌ها که یک وظیفه مشخص دارند</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 15 -->
+            <div class="flashcard green-card" data-category="green">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۵</div>
+                            <div class="card-category green-category-badge">زیست‌شناسی</div>
+                        </div>
+                        <div class="card-content">فتوسنتز چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-sun"></i></div>
+                        <div class="card-content">فرایندی که گیاهان با نور خورشید غذا تولید می‌کنند</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 16 -->
+            <div class="flashcard brown-card" data-category="brown">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۶</div>
+                            <div class="card-category brown-category-badge">زمین‌شناسی</div>
+                        </div>
+                        <div class="card-content">سنگ‌ها چگونه تشکیل می‌شوند؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-mountain"></i></div>
+                        <div class="card-content">از سرد شدن مواد مذاب یا تجمع رسوبات</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 17 -->
+            <div class="flashcard brown-card" data-category="brown">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۷</div>
+                            <div class="card-category brown-category-badge">زمین‌شناسی</div>
+                        </div>
+                        <div class="card-content">انواع سنگ‌ها را نام ببرید.</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-gem"></i></div>
+                        <div class="card-content">آذرین، رسوبی، دگرگونی</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 18 -->
+            <div class="flashcard brown-card" data-category="brown">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۸</div>
+                            <div class="card-category brown-category-badge">زمین‌شناسی</div>
+                        </div>
+                        <div class="card-content">فرسایش چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-wind"></i></div>
+                        <div class="card-content">جابه‌جایی و سایش سنگ‌ها توسط آب، باد یا یخ</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 19 -->
+            <div class="flashcard brown-card" data-category="brown">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۱۹</div>
+                            <div class="card-category brown-category-badge">زمین‌شناسی</div>
+                        </div>
+                        <div class="card-content">زلزله چگونه ایجاد می‌شود؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="card-content">بر اثر آزاد شدن انرژی در گسل‌های زمین</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flashcard 20 -->
+            <div class="flashcard brown-card" data-category="brown">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="card-number"><i class="fas fa-hashtag"></i> ۲۰</div>
+                            <div class="card-category brown-category-badge">زمین‌شناسی</div>
+                        </div>
+                        <div class="card-content">گسل چیست؟</div>
+                        <div class="card-hint"><i class="fas fa-hand-point-up"></i> برای دیدن پاسخ کارت را لمس کنید</div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-icon"><i class="fas fa-times-circle"></i></div>
+                        <div class="card-content">شکستگی در پوسته زمین که دو طرف آن جابه‌جا می‌شوند</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> راهنمای استفاده</h3>
+            <ul>
+                <li><i class="fas fa-hand-point-left"></i> روی هر کارت کلیک کنید یا آن را لمس کنید تا بچرخد و پاسخ را ببینید</li>
+                <li><i class="fas fa-filter"></i> با استفاده از دکمه‌های بالای صفحه، کارت‌ها را بر اساس موضوع فیلتر کنید</li>
+                <li><i class="fas fa-mobile-alt"></i> این فلش‌کارت‌ها به طور کامل با تلفن همراه و تبلت سازگار هستند</li>
+                <li><i class="fas fa-palette"></i> رنگ‌های پویا بر اساس دسته‌بندی موضوعی تنظیم شده‌اند</li>
+                <li><i class="fas fa-sync-alt"></i> برای بازگشت به حالت اولیه، مجدداً روی کارت کلیک کنید</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>ساخته شده با <i class="fas fa-heart" style="color:#e63946;"></i> برای دانش‌آموزان علوم پایه هشتم</p>
+            <p>© فلش‌کارت آموزشی - ۱۴۰۳</p>
+        </footer>
+    </div>
+
+    <script>
+        // افزودن قابلیت چرخش کارت‌ها
+        document.querySelectorAll('.flashcard').forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('flipped');
+            });
+        });
+        
+        // فیلتر کارت‌ها بر اساس دسته‌بندی
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const flashcards = document.querySelectorAll('.flashcard');
+        const visibleCardsElement = document.getElementById('visible-cards');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // حذف کلاس active از همه دکمه‌ها
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                // اضافه کردن کلاس active به دکمه کلیک شده
+                this.classList.add('active');
+                
+                const selectedCategory = this.getAttribute('data-category');
+                let visibleCount = 0;
+                
+                // نمایش یا مخفی کردن کارت‌ها بر اساس دسته‌بندی
+                flashcards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    
+                    if (selectedCategory === 'all' || selectedCategory === cardCategory) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                    
+                    // بازگرداندن کارت به حالت اولیه (رو) هنگام تغییر فیلتر
+                    card.classList.remove('flipped');
+                });
+                
+                // به‌روزرسانی شمارنده کارت‌های نمایش داده شده
+                visibleCardsElement.textContent = visibleCount;
+            });
+        });
+        
+        // بازگرداندن کارت به حالت اولیه با کلیک خارج از آن (اختیاری)
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.flashcard')) {
+                document.querySelectorAll('.flashcard.flipped').forEach(card => {
+                    card.classList.remove('flipped');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
